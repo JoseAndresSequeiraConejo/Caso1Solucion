@@ -1,0 +1,68 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema xmlns="http://schemas.microsoft.com/ado/2009/11/edm" xmlns:cg="http://schemas.microsoft.com/ado/2006/04/codegeneration" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" Namespace="SchoolDB2Model" Alias="Self" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" annotation:UseStrongSpatialTypes="false">
+  <EntityContainer Name="SchoolDB2ModelContainer" annotation:LazyLoadingEnabled="true">
+    <EntitySet Name="CoursesSet" EntityType="SchoolDB2Model.Courses" />
+    <EntitySet Name="EnrollmentsSet" EntityType="SchoolDB2Model.Enrollments" />
+    <EntitySet Name="StudentsSet" EntityType="SchoolDB2Model.Students" />
+    <AssociationSet Name="EnrollmentsStudents" Association="SchoolDB2Model.EnrollmentsStudents">
+      <End Role="Enrollments" EntitySet="EnrollmentsSet" />
+      <End Role="Students" EntitySet="StudentsSet" />
+    </AssociationSet>
+    <AssociationSet Name="CoursesEnrollments" Association="SchoolDB2Model.CoursesEnrollments">
+      <End Role="Courses" EntitySet="CoursesSet" />
+      <End Role="Enrollments" EntitySet="EnrollmentsSet" />
+    </AssociationSet>
+  </EntityContainer>
+  <EntityType Name="Courses">
+    <Key>
+      <PropertyRef Name="CourseId" />
+    </Key>
+    <Property Name="CourseId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Title" Type="String" Nullable="false" />
+    <Property Name="Credits" Type="Int32" Nullable="false" />
+    <NavigationProperty Name="Enrollments" Relationship="SchoolDB2Model.CoursesEnrollments" FromRole="Courses" ToRole="Enrollments" />
+  </EntityType>
+  <EntityType Name="Enrollments">
+    <Key>
+      <PropertyRef Name="EnrollmentId" />
+    </Key>
+    <Property Name="EnrollmentId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="StudentId" Type="Int32" Nullable="false" />
+    <Property Name="CourseId" Type="Int32" Nullable="false" />
+    <NavigationProperty Name="Students" Relationship="SchoolDB2Model.EnrollmentsStudents" FromRole="Enrollments" ToRole="Students" />
+    <NavigationProperty Name="Courses" Relationship="SchoolDB2Model.CoursesEnrollments" FromRole="Enrollments" ToRole="Courses" />
+  </EntityType>
+  <EntityType Name="Students">
+    <Key>
+      <PropertyRef Name="StudentId" />
+    </Key>
+    <Property Name="StudentId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Name" Type="String" Nullable="false" />
+    <Property Name="Age" Type="Int32" Nullable="false" />
+    <NavigationProperty Name="Enrollments" Relationship="SchoolDB2Model.EnrollmentsStudents" FromRole="Students" ToRole="Enrollments" />
+  </EntityType>
+  <Association Name="EnrollmentsStudents">
+    <End Type="SchoolDB2Model.Enrollments" Role="Enrollments" Multiplicity="*" />
+    <End Type="SchoolDB2Model.Students" Role="Students" Multiplicity="1" />
+    <ReferentialConstraint>
+      <Principal Role="Students">
+        <PropertyRef Name="StudentId" />
+      </Principal>
+      <Dependent Role="Enrollments">
+        <PropertyRef Name="StudentId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="CoursesEnrollments">
+    <End Type="SchoolDB2Model.Courses" Role="Courses" Multiplicity="1" />
+    <End Type="SchoolDB2Model.Enrollments" Role="Enrollments" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Courses">
+        <PropertyRef Name="CourseId" />
+      </Principal>
+      <Dependent Role="Enrollments">
+        <PropertyRef Name="CourseId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+</Schema>

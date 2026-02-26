@@ -1,0 +1,64 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="SchoolDB2Model.Store" Alias="Self" Provider="System.Data.SqlClient" ProviderManifestToken="2012" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+  <EntityContainer Name="SchoolDB2ModelStoreContainer">
+    <EntitySet Name="CoursesSet" EntityType="SchoolDB2Model.Store.CoursesSet" store:Type="Tables" Schema="dbo" />
+    <EntitySet Name="EnrollmentsSet" EntityType="SchoolDB2Model.Store.EnrollmentsSet" store:Type="Tables" Schema="dbo" />
+    <EntitySet Name="StudentsSet" EntityType="SchoolDB2Model.Store.StudentsSet" store:Type="Tables" Schema="dbo" />
+    <AssociationSet Name="EnrollmentsStudents" Association="SchoolDB2Model.Store.EnrollmentsStudents">
+      <End Role="Enrollments" EntitySet="EnrollmentsSet" />
+      <End Role="Students" EntitySet="StudentsSet" />
+    </AssociationSet>
+    <AssociationSet Name="CoursesEnrollments" Association="SchoolDB2Model.Store.CoursesEnrollments">
+      <End Role="Courses" EntitySet="CoursesSet" />
+      <End Role="Enrollments" EntitySet="EnrollmentsSet" />
+    </AssociationSet>
+  </EntityContainer>
+  <EntityType Name="CoursesSet">
+    <Key>
+      <PropertyRef Name="CourseId" />
+    </Key>
+    <Property Name="CourseId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Title" Type="nvarchar(max)" Nullable="false" />
+    <Property Name="Credits" Type="int" Nullable="false" />
+  </EntityType>
+  <EntityType Name="EnrollmentsSet">
+    <Key>
+      <PropertyRef Name="EnrollmentId" />
+    </Key>
+    <Property Name="EnrollmentId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="StudentId" Type="int" Nullable="false" />
+    <Property Name="CourseId" Type="int" Nullable="false" />
+  </EntityType>
+  <EntityType Name="StudentsSet">
+    <Key>
+      <PropertyRef Name="StudentId" />
+    </Key>
+    <Property Name="StudentId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Name" Type="nvarchar(max)" Nullable="false" />
+    <Property Name="Age" Type="int" Nullable="false" />
+  </EntityType>
+  <Association Name="EnrollmentsStudents">
+    <End Role="Enrollments" Type="SchoolDB2Model.Store.EnrollmentsSet" Multiplicity="*" />
+    <End Role="Students" Type="SchoolDB2Model.Store.StudentsSet" Multiplicity="1" />
+    <ReferentialConstraint>
+      <Principal Role="Students">
+        <PropertyRef Name="StudentId" />
+      </Principal>
+      <Dependent Role="Enrollments">
+        <PropertyRef Name="StudentId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="CoursesEnrollments">
+    <End Role="Courses" Type="SchoolDB2Model.Store.CoursesSet" Multiplicity="1" />
+    <End Role="Enrollments" Type="SchoolDB2Model.Store.EnrollmentsSet" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Courses">
+        <PropertyRef Name="CourseId" />
+      </Principal>
+      <Dependent Role="Enrollments">
+        <PropertyRef Name="CourseId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+</Schema>

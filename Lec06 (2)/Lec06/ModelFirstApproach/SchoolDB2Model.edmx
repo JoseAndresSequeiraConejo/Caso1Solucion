@@ -1,0 +1,196 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="SchoolDB2Model.Store" Alias="Self" Provider="System.Data.SqlClient" ProviderManifestToken="2012" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+  <EntityContainer Name="SchoolDB2ModelStoreContainer">
+    <EntitySet Name="CoursesSet" EntityType="SchoolDB2Model.Store.CoursesSet" store:Type="Tables" Schema="dbo" />
+    <EntitySet Name="EnrollmentsSet" EntityType="SchoolDB2Model.Store.EnrollmentsSet" store:Type="Tables" Schema="dbo" />
+    <EntitySet Name="StudentsSet" EntityType="SchoolDB2Model.Store.StudentsSet" store:Type="Tables" Schema="dbo" />
+    <AssociationSet Name="EnrollmentsStudents" Association="SchoolDB2Model.Store.EnrollmentsStudents">
+      <End Role="Enrollments" EntitySet="EnrollmentsSet" />
+      <End Role="Students" EntitySet="StudentsSet" />
+    </AssociationSet>
+    <AssociationSet Name="CoursesEnrollments" Association="SchoolDB2Model.Store.CoursesEnrollments">
+      <End Role="Courses" EntitySet="CoursesSet" />
+      <End Role="Enrollments" EntitySet="EnrollmentsSet" />
+    </AssociationSet>
+  </EntityContainer>
+  <EntityType Name="CoursesSet">
+    <Key>
+      <PropertyRef Name="CourseId" />
+    </Key>
+    <Property Name="CourseId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Title" Type="nvarchar(max)" Nullable="false" />
+    <Property Name="Credits" Type="int" Nullable="false" />
+  </EntityType>
+  <EntityType Name="EnrollmentsSet">
+    <Key>
+      <PropertyRef Name="EnrollmentId" />
+    </Key>
+    <Property Name="EnrollmentId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="StudentId" Type="int" Nullable="false" />
+    <Property Name="CourseId" Type="int" Nullable="false" />
+  </EntityType>
+  <EntityType Name="StudentsSet">
+    <Key>
+      <PropertyRef Name="StudentId" />
+    </Key>
+    <Property Name="StudentId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Name" Type="nvarchar(max)" Nullable="false" />
+    <Property Name="Age" Type="int" Nullable="false" />
+    <Property Name="LastName" Type="nvarchar(max)" Nullable="false" />
+  </EntityType>
+  <Association Name="EnrollmentsStudents">
+    <End Role="Enrollments" Type="SchoolDB2Model.Store.EnrollmentsSet" Multiplicity="*" />
+    <End Role="Students" Type="SchoolDB2Model.Store.StudentsSet" Multiplicity="1" />
+    <ReferentialConstraint>
+      <Principal Role="Students">
+        <PropertyRef Name="StudentId" />
+      </Principal>
+      <Dependent Role="Enrollments">
+        <PropertyRef Name="StudentId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="CoursesEnrollments">
+    <End Role="Courses" Type="SchoolDB2Model.Store.CoursesSet" Multiplicity="1" />
+    <End Role="Enrollments" Type="SchoolDB2Model.Store.EnrollmentsSet" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Courses">
+        <PropertyRef Name="CourseId" />
+      </Principal>
+      <Dependent Role="Enrollments">
+        <PropertyRef Name="CourseId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+</Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema xmlns="http://schemas.microsoft.com/ado/2009/11/edm" xmlns:cg="http://schemas.microsoft.com/ado/2006/04/codegeneration" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" Namespace="SchoolDB2Model" Alias="Self" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" annotation:UseStrongSpatialTypes="false">
+        <EntityContainer Name="SchoolDB2ModelContainer" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="CoursesSet" EntityType="SchoolDB2Model.Courses" />
+          <EntitySet Name="EnrollmentsSet" EntityType="SchoolDB2Model.Enrollments" />
+          <EntitySet Name="StudentsSet" EntityType="SchoolDB2Model.Students" />
+          <AssociationSet Name="EnrollmentsStudents" Association="SchoolDB2Model.EnrollmentsStudents">
+            <End Role="Enrollments" EntitySet="EnrollmentsSet" />
+            <End Role="Students" EntitySet="StudentsSet" />
+          </AssociationSet>
+          <AssociationSet Name="CoursesEnrollments" Association="SchoolDB2Model.CoursesEnrollments">
+            <End Role="Courses" EntitySet="CoursesSet" />
+            <End Role="Enrollments" EntitySet="EnrollmentsSet" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="Courses">
+          <Key>
+            <PropertyRef Name="CourseId" />
+          </Key>
+          <Property Name="CourseId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Title" Type="String" Nullable="false" />
+          <Property Name="Credits" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Enrollments" Relationship="SchoolDB2Model.CoursesEnrollments" FromRole="Courses" ToRole="Enrollments" />
+        </EntityType>
+        <EntityType Name="Enrollments">
+          <Key>
+            <PropertyRef Name="EnrollmentId" />
+          </Key>
+          <Property Name="EnrollmentId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="StudentId" Type="Int32" Nullable="false" />
+          <Property Name="CourseId" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Students" Relationship="SchoolDB2Model.EnrollmentsStudents" FromRole="Enrollments" ToRole="Students" />
+          <NavigationProperty Name="Courses" Relationship="SchoolDB2Model.CoursesEnrollments" FromRole="Enrollments" ToRole="Courses" />
+        </EntityType>
+        <EntityType Name="Students">
+          <Key>
+            <PropertyRef Name="StudentId" />
+          </Key>
+          <Property Name="StudentId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" Nullable="false" />
+          <Property Name="Age" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Enrollments" Relationship="SchoolDB2Model.EnrollmentsStudents" FromRole="Students" ToRole="Enrollments" />
+          <Property Name="LastName" Type="String" Nullable="false" />
+        </EntityType>
+        <Association Name="EnrollmentsStudents">
+          <End Type="SchoolDB2Model.Enrollments" Role="Enrollments" Multiplicity="*" />
+          <End Type="SchoolDB2Model.Students" Role="Students" Multiplicity="1" />
+          <ReferentialConstraint>
+            <Principal Role="Students">
+              <PropertyRef Name="StudentId" />
+            </Principal>
+            <Dependent Role="Enrollments">
+              <PropertyRef Name="StudentId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CoursesEnrollments">
+          <End Type="SchoolDB2Model.Courses" Role="Courses" Multiplicity="1" />
+          <End Type="SchoolDB2Model.Enrollments" Role="Enrollments" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Courses">
+              <PropertyRef Name="CourseId" />
+            </Principal>
+            <Dependent Role="Enrollments">
+              <PropertyRef Name="CourseId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+    <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+  <EntityContainerMapping StorageEntityContainer="SchoolDB2ModelStoreContainer" CdmEntityContainer="SchoolDB2ModelContainer">
+    <EntitySetMapping Name="CoursesSet">
+      <EntityTypeMapping TypeName="IsTypeOf(SchoolDB2Model.Courses)">
+        <MappingFragment StoreEntitySet="CoursesSet">
+          <ScalarProperty Name="CourseId" ColumnName="CourseId" />
+          <ScalarProperty Name="Title" ColumnName="Title" />
+          <ScalarProperty Name="Credits" ColumnName="Credits" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="EnrollmentsSet">
+      <EntityTypeMapping TypeName="IsTypeOf(SchoolDB2Model.Enrollments)">
+        <MappingFragment StoreEntitySet="EnrollmentsSet">
+          <ScalarProperty Name="EnrollmentId" ColumnName="EnrollmentId" />
+          <ScalarProperty Name="StudentId" ColumnName="StudentId" />
+          <ScalarProperty Name="CourseId" ColumnName="CourseId" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="StudentsSet">
+      <EntityTypeMapping TypeName="IsTypeOf(SchoolDB2Model.Students)">
+        <MappingFragment StoreEntitySet="StudentsSet">
+          <ScalarProperty Name="StudentId" ColumnName="StudentId" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="Age" ColumnName="Age" />
+          <ScalarProperty Name="LastName" ColumnName="LastName" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+  </EntityContainerMapping>
+</Mapping></edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <edmx:Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </edmx:Connection>
+    <edmx:Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="False" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="Ninguno" />
+        <DesignerProperty Name="UseLegacyProvider" Value="False" />
+      </DesignerInfoPropertySet>
+    </edmx:Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>
